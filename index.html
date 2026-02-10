@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- saved from url=(0071)file:///Users/destiny/Desktop/ICT9%202025-2026/SEATWORK%202/index.html# -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Locator</title>
+    <link href="./index_files/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00d2ff;
+            --neon-purple: #9d50bb;
+        }
+
+        body { 
+            background-color: #05070a; 
+            color: #e0e0e0; 
+            font-family: 'Orbitron', 'Segoe UI', sans-serif;
+            background-image: 
+                linear-gradient(rgba(5, 7, 10, 0.8), rgba(5, 7, 10, 0.8)),
+                url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+     
+        .app-container { 
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px; 
+            padding: 40px; 
+            margin-top: 50px;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
+        }
+
+        .hero-banner { 
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 15px; 
+            padding: 35px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: none;
+        }
+
+
+        .btn-brand {
+            background: transparent;
+            color: white;
+            border: 1px solid var(--neon-blue);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-brand:hover {
+            background: var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue);
+            color: black;
+            transform: scale(1.02);
+        }
+
+        .dynamic-card { 
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.5s;
+        }
+
+        .laptop-img-wrapper {
+            background: #fff;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .laptop-img {
+            max-height: 200px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));
+            transition: transform 0.5s;
+        }
+
+        .dynamic-card:hover .laptop-img {
+            transform: translateY(-10px) rotate(-2deg);
+        }
+
+        #savingsMessage small {
+            color: #00ffcc;
+            text-shadow: 0 0 5px #00ffcc;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container app-container">
+        <div class="hero-banner text-center mb-5">
+            <h1 class="text-white fw-bold">PRO-LOCATOR</h1>
+            <p class="text-white-50">Precision Tech Finder with <span class="text-warning fw-bold">20% Flash Discount</span></p>
+            
+            <div class="input-group w-75 mx-auto mt-4">
+                <input type="number" id="budgetInput" class="form-control bg-dark text-white border-0" placeholder="Enter Your Budget">
+                <button class="btn btn-dark px-4 border-start border-info" onclick="calculateBudget()">ANALYZE</button>
+            </div>
+            
+            <div id="resultContainer" class="mt-4" style="display:none;">
+                <p class="mb-0 text-white-50 small text-uppercase">Final Price After Promo</p>
+                <h2 id="resultMessage"></h2>
+                <div id="savingsMessage"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-5">
+                <h5 class="mb-4 text-info fw-bold">SELECT MANUFACTURER</h5>
+                <div class="d-grid gap-3">
+                    <button class="btn btn-brand text-start" onclick="generateStoreData(&#39;Acer&#39;)"> &gt; ACER PREDATOR</button>
+                    <button class="btn btn-brand text-start" onclick="generateStoreData(&#39;Asus&#39;)"> &gt; ASUS ROG</button>
+                    <button class="btn btn-brand text-start" onclick="generateStoreData(&#39;Lenovo&#39;)"> &gt; LENOVO LEGION</button>
+                    <button class="btn btn-brand text-start border-warning text-warning" onclick="generateStoreData(&#39;Apple&#39;)"> &gt; APPLE MACBOOK</button>
+                </div>
+            </div>
+            <div class="col-md-7" id="dynamicStoreArea">
+                <div class="text-center p-5 border border-secondary border-dashed rounded opacity-50">
+                    SYSTEM READY: PLEASE SELECT BRAND
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./index_files/main.js"></script>
+
+</body></html>
